@@ -645,7 +645,7 @@ enum ToolAvailability {
         case .extractAudio, .encodeVideo:
             return FFmpeg.isAvailable
         case .compress, .metadata, .editImage, .annotateImage, .frameImage, .cropImage, .redactImage, .createCollage,
-             .mergePDF, .organizePDF, .splitPDF, .extractArchive, .ocr, .faceSelect, .scanDocument, .zipFiles, .quickSort, .typeSelect:
+             .mergePDF, .organizePDF, .splitPDF, .extractArchive, .ocr, .faceSelect, .scanDocument, .zipFiles, .quickSort, .typeSelect, .shiftDates:
             return true
         case .trimVideo, .cropVideo, .changeVideoSpeed, .joinVideos, .splitVideo, .redactVideo, .muteVideo,
              .normalizeAudio, .audioToVideo, .trimAudio, .audioChannels, .redactAudio, .transcribe:

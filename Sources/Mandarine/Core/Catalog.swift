@@ -84,6 +84,7 @@ enum Catalog {
             var t: [(ToolID, String, String)] = [
                 (.compress, "COMPRESS", "arrow.down.right.and.arrow.up.left"),
                 (.metadata, "METADATA", "eye.slash"),
+                (.shiftDates, "DATES", "calendar.badge.clock"),                     // sous-pétale de METADATA
                 (.editImage, "ADJUST", "slider.horizontal.3"),
                 (.resizeImage, "RESIZE", "arrow.up.left.and.arrow.down.right"),      // à côté de EDIT
                 (.rotateImage, "ROTATE", "rotate.right"),
@@ -199,6 +200,9 @@ enum Catalog {
             if common == nil && (urls.count < 2 || kinds.contains(.snippet)) { return [] }
             let kind = common ?? .other
             var list = common == nil ? mixedTools(kinds) : tools(for: kind, count: urls.count)
+            // photos brutes (seules ou avec des JPEG) : elles ont aussi une date à corriger
+            let isRaw = { (u: URL) in FileKind.rawExts.contains(u.pathExtension.lowercased()) }
+            if urls.contains(where: isRaw), urls.allSatisfy({ isRaw($0) || FileKind.detect($0) == .image }) { list.append((.shiftDates, "DATES", "calendar.badge.clock")) }
             // Sélection par type (extension, catégorie, taille, date) : pour toute sélection de plusieurs éléments
             if urls.count > 1, AppSettings.shared.enableTypeSelect { list.append((.typeSelect, "TYPE", "line.3.horizontal.decrease.circle")) }
             var items: [WheelItem] = list.map { t in
@@ -215,6 +219,9 @@ enum Catalog {
                 items.removeAll { item in ids.map(\.rawValue).contains(item.id) }
                 items.insert(g, at: min(first, items.count))
             }
+            group([.metadata, .shiftDates], id: "meta", label: L("METADATA"), caption: L("Metadata"), symbol: "eye.slash")
+            // en sous-pétale, le nom long ne tient pas sur une ligne
+            if let g = items.firstIndex(where: { $0.id == "meta" }) { items[g].children[0].label = L("INFO") }
             group([.scanDocument, .ocr], id: "document", label: L("DOCUMENT"), caption: L("Document"), symbol: "doc.viewfinder")
             group([.faceSelect, .quickSort, .typeSelect], id: "select", label: L("SELECT"), caption: L("Select"), symbol: "line.3.horizontal.decrease.circle")
             group([.editImage, .annotateImage, .redactImage], id: "edit", label: L("EDIT"), caption: L("Edit"), symbol: "slider.horizontal.3")

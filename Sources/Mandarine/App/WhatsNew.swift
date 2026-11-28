@@ -8,6 +8,10 @@ struct WhatsNewRelease { let version: String; let headline: String; let items: [
 enum WhatsNew {
     /// À compléter à chaque version (la plus récente d'abord) : c'est ce que voit l'utilisateur après la mise à jour.
     static var releases: [WhatsNewRelease] { [
+        WhatsNewRelease(version: "1.21.0", headline: L("Fix your photo dates"), items: [
+            WhatsNewItem(symbol: "calendar.badge.clock", title: L("Shift many dates at once"),
+                         text: L("Camera clock wrong, or time zone forgotten? Drop your photos on the wheel, hover METADATA and pick DATES. Move them all by days, hours and minutes, or give the real date of one photo and the others follow. The picture is not re-encoded, and your originals are kept unless you choose to replace them.")),
+        ]),
         WhatsNewRelease(version: "1.20.0", headline: L("DVD camcorder, better"), items: [
             WhatsNewItem(symbol: "film", title: L("Your choice of interlacing"),
                          text: L("For camcorder videos, choose in Settings → Conversion: deinterlace to 25 / 30 or 50 / 60 frames per second, or keep the video interlaced (MP4, MKV, ProRes). The same choice is offered when the disc is read-only.")),

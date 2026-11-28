@@ -276,6 +276,16 @@ extension AppDelegate {
             }
             return
         }
+        if a.count >= 3, a[0] == "--datetest", let offset = Double(a[1]) {          // test : --datetest secondes photo… (copie chaque photo avec ses dates décalées)
+            for f in a.dropFirst(2).map({ URL(fileURLWithPath: $0) }) {
+                let before = PhotoDates.date(of: f)
+                do {
+                    let out = try PhotoDates.shift(f, by: offset), after = PhotoDates.date(of: out)
+                    print("\(f.lastPathComponent) : \(before.map { "\($0.date)" } ?? "sans date")\(before?.fromPhoto == false ? " (fichier)" : "") → \(after.map { "\($0.date)" } ?? "?")\(after?.fromPhoto == false ? " (fichier)" : "") · \(out.lastPathComponent)")
+                } catch { print("\(f.lastPathComponent) : \(error.localizedDescription)") }
+            }
+            exit(0)
+        }
         if a.first == "--facecachetest" {              // test de la mémoire temporaire des visages (sans modèle : visages fictifs)
             FaceCache.folder = FileManager.default.temporaryDirectory.appendingPathComponent("facecache-test-\(UUID().uuidString)")
             let img = FileManager.default.temporaryDirectory.appendingPathComponent("facecache-photo.jpg")
@@ -1016,7 +1026,7 @@ extension AppDelegate {
         } else if target[0] == "toaststyles" {
             view = AnyView(ToastLab(page: Int(target.count > 1 ? target[1] : "1") ?? 1))
         } else if target[0] == "whatsnew" {
-            view = AnyView(WhatsNewView(releases: WhatsNew.releases, highlighted: ["1.20.0", "1.19.0"], close: {}))
+            view = AnyView(WhatsNewView(releases: WhatsNew.releases, highlighted: ["1.21.0", "1.20.0"], close: {}))
         } else if target[0] == "features" {
             view = AnyView(FeaturesView(startTab: target.count > 1 ? target[1] : "image", startQuery: target.count > 2 ? target[2] : "", close: {}))
         } else if target[0] == "help" {

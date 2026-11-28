@@ -17,6 +17,7 @@ enum ToolRegistry {
         case .frameImage: return AnyView(FrameImageTool(urls: urls, close: close))
         case .createCollage: return AnyView(CollageTool(urls: urls, close: close))
         case .metadata: return AnyView(MetadataTool(urls: urls, close: close))
+        case .shiftDates: return AnyView(ShiftDatesTool(urls: urls, close: close))
         case .trimVideo: return AnyView(TrimVideoTool(urls: urls, close: close))
         case .cropVideo: return AnyView(CropVideoTool(urls: urls, close: close))
         case .changeVideoSpeed: return AnyView(SpeedVideoTool(urls: urls, close: close))

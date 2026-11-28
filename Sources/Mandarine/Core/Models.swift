@@ -23,6 +23,8 @@ enum FileKind: String, CaseIterable {
     case image, video, audio, pdf, document, slides, spreadsheet, epub, subtitle, archive, folder, snippet, other
 
     static let imageExts: Set<String> = ["jpg", "jpeg", "png", "webp", "heic", "heif", "tif", "tiff", "avif", "bmp", "gif", "svg"]
+    /// Photos brutes d'appareil : pas d'outils d'image, mais on sait changer leurs dates.
+    static let rawExts: Set<String> = ["cr2", "cr3", "nef", "arw", "dng", "raf", "orf", "rw2", "pef", "srw"]
     static let videoExts: Set<String> = ["mp4", "mov", "m4v", "mkv", "webm", "avi", "wmv", "mpg", "mpeg", "gif_video", "vob", "vro", "mts", "m2ts", "3gp"]
     /// Caméscopes : DVD (VOB, VRO), AVCHD (MTS, M2TS). Entrelacés (60i / 50i) : on les désentrelace. DVD : pixels non carrés (16:9 stocké en 720 × 480).
     static let interlacedExts: Set<String> = ["mpg", "mpeg", "vob", "vro", "mts", "m2ts"]
@@ -77,7 +79,7 @@ enum WheelMode: String, CaseIterable, Identifiable {
 }
 
 enum ToolID: String {
-    case compress, metadata, editImage, annotateImage, frameImage, cropImage, redactImage, createCollage, removeBackground, resizeImage, rotateImage, extractAudio, extractImages, quickLook, encodeVideo, openInCode, davinciTree, downloadMP3, downloadMP4, downloadWAV, savePagePDF, savePageMarkdown, savePageScreenshot, faceSelect, scanDocument, translateText, summarizeText, speakText, zipFiles, quickSort, typeSelect
+    case compress, metadata, editImage, annotateImage, frameImage, cropImage, redactImage, createCollage, removeBackground, resizeImage, rotateImage, extractAudio, extractImages, quickLook, encodeVideo, openInCode, davinciTree, downloadMP3, downloadMP4, downloadWAV, savePagePDF, savePageMarkdown, savePageScreenshot, faceSelect, scanDocument, translateText, summarizeText, speakText, zipFiles, quickSort, typeSelect, shiftDates
     case trimVideo, cropVideo, changeVideoSpeed, joinVideos, videoSnapshots, splitVideo, redactVideo, muteVideo
     case normalizeAudio, audioToVideo, trimAudio, audioChannels, redactAudio, transcribe
     case mergePDF, organizePDF, splitPDF, extractArchive, ocr
@@ -85,7 +87,7 @@ enum ToolID: String {
     /// Outils qui font une nouvelle version d'un fichier : leur résultat peut remplacer l'original (voir ReplaceMode).
     var replacesOriginal: Bool {
         switch self {
-        case .compress, .metadata, .editImage, .annotateImage, .frameImage, .cropImage, .redactImage, .resizeImage, .rotateImage, .removeBackground,
+        case .compress, .metadata, .shiftDates, .editImage, .annotateImage, .frameImage, .cropImage, .redactImage, .resizeImage, .rotateImage, .removeBackground,
              .trimVideo, .cropVideo, .changeVideoSpeed, .redactVideo, .muteVideo, .encodeVideo, .normalizeAudio, .trimAudio, .audioChannels, .redactAudio: return true
         default: return false
         }
@@ -122,6 +124,7 @@ enum ToolID: String {
         case .speakText: return L("Read Aloud")
         case .zipFiles: return L("Zip")
         case .quickSort: return L("Quick Sort")
+        case .shiftDates: return L("Shift Dates")
         case .typeSelect: return L("Type Select")
         case .quickLook: return L("Quick Look")
         case .trimVideo: return L("Trim Video")
@@ -200,7 +203,7 @@ struct WheelItem: Identifiable, Equatable {
         case action(FileAction)
     }
     let id: String
-    let label: String               // texte dans le segment
+    var label: String               // texte dans le segment
     let caption: String             // légende sous la roue
     let symbol: String?
     let payload: Payload

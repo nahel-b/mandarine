@@ -54,6 +54,7 @@ enum WiiText {
         let d: [String: String] = [
             "compress": L("Reduce file size locally. The original stays untouched."),
             "metadata": L("Inspect, change or remove the information hidden in a file."),
+            "shiftDates": L("Move the date of many photos at once: wrong camera clock or time zone."),
             "editImage": L("Adjust light, color and detail with a live preview."),
             "annotateImage": L("Mark up a photo with arrows, text, shapes and callouts."),
             "frameImage": L("Place the photo on a gradient, a color or another image."),
