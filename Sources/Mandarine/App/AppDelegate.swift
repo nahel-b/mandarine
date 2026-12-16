@@ -287,7 +287,9 @@ extension AppDelegate {
             exit(0)
         }
         if a.count >= 2, a[0] == "--orienttest" {       // test : --orienttest photo… (avis du modèle de sens, sans rien modifier)
+            Task { @MainActor in
             do {
+                if !OrientationModel.isInstalled { print("téléchargement du modèle…"); try await OrientationModel.download { _ in } }
                 let detector = try OrientationDetector.get()
                 for f in a.dropFirst().map({ URL(fileURLWithPath: $0) }) {
                     let start = Date()
@@ -296,6 +298,8 @@ extension AppDelegate {
                 }
             } catch { print(error.localizedDescription) }
             exit(0)
+            }
+            return
         }
         if a.count >= 3, a[0] == "--turntest", let turns = Int(a[1]) {          // test : --turntest quarts photo… (copie tournée sans réencoder)
             for f in a.dropFirst(2).map({ URL(fileURLWithPath: $0) }) {
@@ -1058,7 +1062,7 @@ extension AppDelegate {
         } else if target[0] == "toaststyles" {
             view = AnyView(ToastLab(page: Int(target.count > 1 ? target[1] : "1") ?? 1))
         } else if target[0] == "whatsnew" {
-            view = AnyView(WhatsNewView(releases: WhatsNew.releases, highlighted: ["1.21.0", "1.20.0"], close: {}))
+            view = AnyView(WhatsNewView(releases: WhatsNew.releases, highlighted: ["1.22.0", "1.21.0"], close: {}))
         } else if target[0] == "features" {
             view = AnyView(FeaturesView(startTab: target.count > 1 ? target[1] : "image", startQuery: target.count > 2 ? target[2] : "", close: {}))
         } else if target[0] == "help" {

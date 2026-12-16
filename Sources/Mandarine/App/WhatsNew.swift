@@ -8,6 +8,12 @@ struct WhatsNewRelease { let version: String; let headline: String; let items: [
 enum WhatsNew {
     /// À compléter à chaque version (la plus récente d'abord) : c'est ce que voit l'utilisateur après la mise à jour.
     static var releases: [WhatsNewRelease] { [
+        WhatsNewRelease(version: "1.22.0", headline: L("Photos the right way up"), items: [
+            WhatsNewItem(symbol: "arrow.up.square", title: L("Turn photos the right way up"),
+                         text: L("Sideways or upside down? Drop your photos on the wheel, hover TRANSFORM and pick UPRIGHT. An AI model on your Mac suggests the right direction: check before and after, then confirm. Nothing is re-encoded. The model (81 MB) is downloaded once, the first time.")),
+            WhatsNewItem(symbol: "film.stack", title: L("Export down to RF 0"),
+                         text: L("The quality slider of the video export now goes down to RF 0: lossless in H.264. The files are huge, and some players or devices can't read lossless H.264.")),
+        ]),
         WhatsNewRelease(version: "1.21.0", headline: L("Fix your photo dates"), items: [
             WhatsNewItem(symbol: "calendar.badge.clock", title: L("Shift many dates at once"),
                          text: L("Camera clock wrong, or time zone forgotten? Drop your photos on the wheel, hover METADATA and pick DATES. Move them all by days, hours and minutes, or give the real date of one photo and the others follow. The picture is not re-encoded, and your originals are kept unless you choose to replace them.")),
