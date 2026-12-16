@@ -221,6 +221,7 @@ struct SettingsView: View {
                 engine(L("cwebp (WebP)"), FFmpeg.locate("cwebp")?.path, install: .cwebp)
                 engine(L("Face model (Face Select, \(FaceModel.sizeText))"), FaceModel.isInstalled ? FaceModel.file.path : nil, install: .faceModel)
                 engine(L("Whisper model (better Transcribe, \(WhisperModel.sizeText))"), WhisperModel.isInstalled ? WhisperModel.file.path : nil, install: .whisperModel)
+                engine(L("Orientation model (Straighten Photos, \(OrientationModel.sizeText))"), OrientationModel.isInstalled ? OrientationModel.file.path : nil, install: .orientationModel)
                 engine(L("yt-dlp (video and music links)"), YtDlp.url?.path)
                 ytDlpUpdate
                 engine(L("LibreOffice (slides)"), Converter.libreOffice?.path)
@@ -314,6 +315,9 @@ struct SettingsView: View {
                 }
                 if e == .faceModel, path != nil {
                     Button(L("Remove")) { FaceModel.remove(); installer.objectWillChange.send() }.controlSize(.small)
+                }
+                if e == .orientationModel, path != nil {
+                    Button(L("Remove")) { OrientationModel.remove(); installer.objectWillChange.send() }.controlSize(.small)
                 }
                 if e == .whisperModel, path != nil {
                     Button(L("Remove")) { WhisperModel.remove(); installer.objectWillChange.send() }.controlSize(.small)

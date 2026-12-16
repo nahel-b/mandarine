@@ -286,6 +286,38 @@ extension AppDelegate {
             }
             exit(0)
         }
+        if a.count >= 2, a[0] == "--orienttest" {       // test : --orienttest photo… (avis du modèle de sens, sans rien modifier)
+            do {
+                let detector = try OrientationDetector.get()
+                for f in a.dropFirst().map({ URL(fileURLWithPath: $0) }) {
+                    let start = Date()
+                    let g = try detector.guess(f)
+                    print(String(format: "%@\t%d\t%.3f\t%.0f ms", f.lastPathComponent, g.turns * 90, g.confidence, -start.timeIntervalSinceNow * 1000))
+                }
+            } catch { print(error.localizedDescription) }
+            exit(0)
+        }
+        if a.count >= 3, a[0] == "--turntest", let turns = Int(a[1]) {          // test : --turntest quarts photo… (copie tournée sans réencoder)
+            for f in a.dropFirst(2).map({ URL(fileURLWithPath: $0) }) {
+                do { let out = try Uprighting.rotate(f, turns: turns); print("\(f.lastPathComponent) : \(Uprighting.orientation(f)) → \(Uprighting.orientation(out)) · \(out.lastPathComponent)") }
+                catch { print(error.localizedDescription) }
+            }
+            exit(0)
+        }
+        if a.count >= 3, a[0] == "--encodetest", let rf = Int(a[1]) {          // test : --encodetest RF vidéo… (un export par encodeur, à côté de la vidéo)
+            Task { @MainActor in
+                for f in a.dropFirst(2).map({ URL(fileURLWithPath: $0) }) {
+                    for (name, encoder) in [("x264", EncoderKind.x264), ("x265", .x265), ("materiel", .hardware264)] {
+                        var o = EncodeOptions(); o.encoder = encoder; o.crf = rf; o.longSide = 0; o.fps = 0
+                        let out = OutputNaming.sibling(of: f, suffix: " \(name)", ext: "mp4")
+                        do { try await VideoEncoder.encode(o, input: f, output: out) { _ in }; print("\(name) : \(out.fileSize) octets") }
+                        catch { print("\(name) : \(error.localizedDescription)") }
+                    }
+                }
+                exit(0)
+            }
+            return
+        }
         if a.first == "--facecachetest" {              // test de la mémoire temporaire des visages (sans modèle : visages fictifs)
             FaceCache.folder = FileManager.default.temporaryDirectory.appendingPathComponent("facecache-test-\(UUID().uuidString)")
             let img = FileManager.default.temporaryDirectory.appendingPathComponent("facecache-photo.jpg")

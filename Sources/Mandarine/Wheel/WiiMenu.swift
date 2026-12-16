@@ -62,6 +62,7 @@ enum WiiText {
             "cropImage": L("Choose the exact area and size to keep."),
             "resizeImage": L("Set exact dimensions, a percentage, several sizes — or upscale with AI."),
             "rotateImage": L("Rotate, flip and straighten with the EXIF orientation."),
+            "autoRotate": L("Find sideways and upside-down photos with AI, check them, and turn them back without re-encoding."),
             "redactImage": L("Cover faces, text or any area with a color or blur."),
             "createCollage": L("Arrange several images in one finished composition."),
             "trimVideo": L("Keep one precise section of a video."),

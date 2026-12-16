@@ -89,6 +89,7 @@ enum Catalog {
                 (.resizeImage, "RESIZE", "arrow.up.left.and.arrow.down.right"),      // à côté de EDIT
                 (.rotateImage, "ROTATE", "rotate.right"),
                 (.cropImage, "CROP", "crop"),
+                (.autoRotate, "UPRIGHT", "arrow.up.square"),                        // sous-pétale de TRANSFORM
                 (.annotateImage, "ANNOTATE", "pencil.tip"),
                 (.frameImage, "ADD BG", "photo.on.rectangle"),
                 (.removeBackground, "REMOVE BG", "wand.and.stars"),                 // à côté de ADD BG
@@ -225,7 +226,7 @@ enum Catalog {
             group([.scanDocument, .ocr], id: "document", label: L("DOCUMENT"), caption: L("Document"), symbol: "doc.viewfinder")
             group([.faceSelect, .quickSort, .typeSelect], id: "select", label: L("SELECT"), caption: L("Select"), symbol: "line.3.horizontal.decrease.circle")
             group([.editImage, .annotateImage, .redactImage], id: "edit", label: L("EDIT"), caption: L("Edit"), symbol: "slider.horizontal.3")
-            group([.cropImage, .resizeImage, .rotateImage], id: "transform", label: L("TRANSFORM"), caption: L("Transform"), symbol: "crop.rotate")
+            group([.cropImage, .resizeImage, .rotateImage, .autoRotate], id: "transform", label: L("TRANSFORM"), caption: L("Transform"), symbol: "crop.rotate")
             group([.frameImage, .removeBackground], id: "bg", label: L("BG"), caption: L("Background"), symbol: "photo.on.rectangle")
             // Vidéo : Trim / Crop / Speed dans un groupe, Mute / Extract audio dans « AUDIO »
             group([.trimVideo, .cropVideo, .changeVideoSpeed, .redactVideo], id: "vtransform", label: L("TRANSFORM"), caption: L("Transform"), symbol: "slider.horizontal.below.rectangle")

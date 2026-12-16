@@ -14,6 +14,14 @@ Conversions/éditions : **toujours une copie** à côté de l'original (jamais d
 consomment pas le quota de conversion. 275 chemins de conversion, 26 outils, 6 actions.
 Apple silicon, macOS 13+. Tout est local.
 
+## Export vidéo : RF 0
+
+Le curseur de qualité descend jusqu'à RF 0. H.264 (x264 ou matériel) est alors sans perte, H.265 quasi identique ; fichiers énormes, et le H.264 sans perte n'est pas lu partout.
+
+## Redresser les photos (roue ⌘ → TRANSFORMER → REDRESSER)
+
+Un modèle d'IA (EfficientNetV2-S, licence MIT, 81 Mo, téléchargé à la demande, exécuté sur le Mac) repère les photos couchées ou à l'envers. Grille « avant → après » à vérifier : les photos sûres sont cochées, les autres marquées « pas sûr ». Rien n'est réencodé, seule l'orientation EXIF change (JPEG, HEIC, TIFF, PNG). Les images sans haut ni bas (fleur vue de dessus, objet posé à plat) peuvent être mal jugées.
+
 ## Roue « Convert » (Shift) par type d'entrée
 - **Images** (in : JPG PNG WebP HEIC TIFF AVIF BMP, SVG en entrée seulement) → PNG, WEBP, HEIC, TIFF, AVIF, BMP, PDF (+ JPG)
 - **Vidéo** (MP4 MOV MKV WebM AVI WMV GIF) → MP4, MKV, WEBM, AVI, WMV, GIF, MP3 (export audio)

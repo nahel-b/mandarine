@@ -632,7 +632,7 @@ enum ToolAvailability {
         switch id {
         case .removeBackground:
             return BackgroundRemover.isAvailable
-        case .resizeImage, .rotateImage, .extractImages, .quickLook, .davinciTree, .videoSnapshots:
+        case .resizeImage, .rotateImage, .extractImages, .quickLook, .davinciTree, .videoSnapshots, .autoRotate:
             return true
         case .openInCode:
             return VSCode.url != nil

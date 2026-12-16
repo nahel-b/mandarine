@@ -34,6 +34,7 @@ enum ToolRegistry {
         case .removeBackground: return AnyView(RemoveBGTool(urls: urls, close: close))
         case .resizeImage: return AnyView(ResizeImageTool(urls: urls, close: close))
         case .rotateImage: return AnyView(RotateImageTool(urls: urls, close: close))
+        case .autoRotate: return AnyView(AutoRotateTool(urls: urls, close: close))
         case .extractAudio: return AnyView(ExtractAudioTool(urls: urls, close: close))
         case .encodeVideo: return AnyView(EncodeVideoTool(urls: urls, close: close))
         case .davinciTree: return AnyView(DaVinciTreeTool(urls: urls, close: close))

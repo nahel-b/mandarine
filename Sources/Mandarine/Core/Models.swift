@@ -79,7 +79,7 @@ enum WheelMode: String, CaseIterable, Identifiable {
 }
 
 enum ToolID: String {
-    case compress, metadata, editImage, annotateImage, frameImage, cropImage, redactImage, createCollage, removeBackground, resizeImage, rotateImage, extractAudio, extractImages, quickLook, encodeVideo, openInCode, davinciTree, downloadMP3, downloadMP4, downloadWAV, savePagePDF, savePageMarkdown, savePageScreenshot, faceSelect, scanDocument, translateText, summarizeText, speakText, zipFiles, quickSort, typeSelect, shiftDates
+    case compress, metadata, editImage, annotateImage, frameImage, cropImage, redactImage, createCollage, removeBackground, resizeImage, rotateImage, extractAudio, extractImages, quickLook, encodeVideo, openInCode, davinciTree, downloadMP3, downloadMP4, downloadWAV, savePagePDF, savePageMarkdown, savePageScreenshot, faceSelect, scanDocument, translateText, summarizeText, speakText, zipFiles, quickSort, typeSelect, shiftDates, autoRotate
     case trimVideo, cropVideo, changeVideoSpeed, joinVideos, videoSnapshots, splitVideo, redactVideo, muteVideo
     case normalizeAudio, audioToVideo, trimAudio, audioChannels, redactAudio, transcribe
     case mergePDF, organizePDF, splitPDF, extractArchive, ocr
@@ -87,7 +87,7 @@ enum ToolID: String {
     /// Outils qui font une nouvelle version d'un fichier : leur résultat peut remplacer l'original (voir ReplaceMode).
     var replacesOriginal: Bool {
         switch self {
-        case .compress, .metadata, .shiftDates, .editImage, .annotateImage, .frameImage, .cropImage, .redactImage, .resizeImage, .rotateImage, .removeBackground,
+        case .compress, .metadata, .shiftDates, .editImage, .annotateImage, .frameImage, .cropImage, .redactImage, .resizeImage, .rotateImage, .autoRotate, .removeBackground,
              .trimVideo, .cropVideo, .changeVideoSpeed, .redactVideo, .muteVideo, .encodeVideo, .normalizeAudio, .trimAudio, .audioChannels, .redactAudio: return true
         default: return false
         }
@@ -106,6 +106,7 @@ enum ToolID: String {
         case .removeBackground: return L("Remove Background")
         case .resizeImage: return L("Resize")
         case .rotateImage: return L("Rotate & Flip")
+        case .autoRotate: return L("Straighten Photos")
         case .extractAudio: return L("Extract Audio")
         case .extractImages: return L("Extract Images")
         case .encodeVideo: return L("Export Video")

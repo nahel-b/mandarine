@@ -67,7 +67,7 @@ struct EncodeVideoTool: View {
                 if o.mode == .quality {
                     HStack(spacing: 10) {
                         Text(L("Higher quality")).font(.system(size: 10)).foregroundStyle(Theme.muted).lineLimit(1).fixedSize()
-                        Slider(value: Binding(get: { Double(o.crf) }, set: { o.crf = Int($0.rounded()) }), in: 10...35, step: 1).controlSize(.small)
+                        Slider(value: Binding(get: { Double(o.crf) }, set: { o.crf = Int($0.rounded()) }), in: 0...35, step: 1).controlSize(.small)
                         Text(L("Smaller file")).font(.system(size: 10)).foregroundStyle(Theme.muted).lineLimit(1).fixedSize()
                         Text(L("RF \(o.crf)")).font(.system(size: 12, weight: .semibold).monospacedDigit()).frame(width: 52, alignment: .trailing)
                     }
@@ -165,6 +165,7 @@ struct EncodeVideoTool: View {
 
     private var qualityHint: String {
         switch o.crf {
+        case 0: return VideoEncoder.effective(o, info: info).encoder != .x265 ? "Lossless. Huge files, and some players or devices can't read them." : "Maximum quality. Huge files."
         case ..<16: return "Near-lossless. Very large files."
         case 16...18: return "Excellent quality, ideal for archiving or re-editing."
         case 19...21: return "High quality — HandBrake's default range (RF 20)."

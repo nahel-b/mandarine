@@ -153,7 +153,7 @@ enum VideoEncoder {
             a += ["-c:v", o.encoder == .x264 ? "libx264" : "libx265", "-preset", o.preset]
             if o.encoder == .x264 {
                 let profile = o.profile == "auto" ? (o.tenBit ? "high10" : "high") : o.profile
-                a += ["-profile:v", profile]
+                if o.crf > 0 || o.mode != .quality { a += ["-profile:v", profile] }      // RF 0 = sans perte : aucun profil classique ne le permet
                 if o.tune != "none" { a += ["-tune", o.tune] }
             } else if o.container != "mkv" {
                 a += ["-tag:v", "hvc1"]
